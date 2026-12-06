@@ -1,5 +1,5 @@
 const cachePrefix = 'my-wallet-app:';
-const cacheName = cachePrefix + 'v1';
+const cacheName = cachePrefix + 'v2';
 const assets = [
   './', './app.js', './appearance.js', './style.css', './appearance.css',
   './logo.svg', './install.js', './manifest.webmanifest', './icon-192.png', './icon-512.png'
