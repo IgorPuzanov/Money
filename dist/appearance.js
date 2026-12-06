@@ -1,9 +1,8 @@
 (() => {
   'use strict';
   const themes = {
-    pine: {title:'Хвоя', tile:'#214b3c', mark:'#b9edce', chips:['#18372e','#b9e7c9','#bbb2e8']},
-    ink: {title:'Чернила', tile:'#2e4474', mark:'#d4eee8', chips:['#25375f','#8ed0c7','#e5a995']},
-    night: {title:'Ночь', tile:'#46517a', mark:'#b9edda', chips:['#303b65','#91dbc4','#c7a9ed']}
+    light: {title:'Светлая', tile:'#0C2447', mark:'#CEE9FC', chrome:'#F3F8FD', chips:['#CEE9FC','#75B8FF','#1264E3','#0C2447']},
+    dark: {title:'Тёмная', tile:'#16365E', mark:'#CEE9FC', chrome:'#0A1729', chips:['#0A1729','#0C2447','#1264E3','#75B8FF']}
   };
   const logos = {
     wallet: {title:'Кошелёк', shape:'<path d="M49 25v-3a5 5 0 0 0-5-5H20a5 5 0 0 0-5 5v21a5 5 0 0 0 5 5h24a5 5 0 0 0 5-5v-4m0 0h-9a7 7 0 0 1 0-14h9zM23 40v-5m6 5V29"/><circle cx="42" cy="32" r="1.4"/>'},
@@ -11,7 +10,7 @@
     monogram: {title:'Монограмма', shape:'<path d="M13 44V20l9 12 9-12v24m9-24v24m0-12 12-12M40 32l12 12" stroke-width="3.7"/>'}
   };
   const key = 'my-wallet-appearance-v1';
-  const defaults = {theme:'pine',logo:'wallet'};
+  const defaults = {theme:'light',logo:'wallet'};
   const dialog = document.getElementById('appearance');
   const openButton = document.getElementById('appearance-open');
   let current = {...defaults};
@@ -19,7 +18,8 @@
   function decode(raw) {
     try {
       const saved = JSON.parse(raw);
-      return {theme:Object.hasOwn(themes,saved?.theme)?saved.theme:defaults.theme,logo:Object.hasOwn(logos,saved?.logo)?saved.logo:defaults.logo};
+      const theme=saved?.theme==='night'||saved?.theme==='dark'?'dark':'light';
+      return {theme,logo:Object.hasOwn(logos,saved?.logo)?saved.logo:defaults.logo};
     } catch { return {...defaults}; }
   }
   try {current=decode(localStorage.getItem(key));} catch {}
@@ -34,7 +34,8 @@
     const image=logoUrl(current.logo);
     document.querySelector('.brand img').src=image;
     document.querySelector('link[rel=icon]').href=image;
-    document.querySelector('meta[name=theme-color]').content=themes[current.theme].chips[0];
+    document.querySelector('meta[name=theme-color]').content=themes[current.theme].chrome;
+    syncToggle();
     if(!dialog.open)return;
     dialog.querySelector('.style-brand img').src=image;
     for(const choice of dialog.querySelectorAll('[data-style-theme]'))choice.setAttribute('aria-pressed',String(choice.dataset.styleTheme===current.theme));
@@ -43,6 +44,9 @@
       choice.querySelector('img').src=logoUrl(choice.dataset.styleLogo);
     }
   }
+  function syncToggle() {
+    document.querySelector('[data-theme-toggle]')?.setAttribute('aria-pressed',String(current.theme==='dark'));
+  }
   function update(next) {
     current=next;
     try {localStorage.setItem(key,JSON.stringify(current));} catch {}
@@ -50,9 +54,8 @@
   }
   function open() {
     dialog.innerHTML=`<div class="dialog-title"><h2 id="appearance-title">Оформление</h2><button class="close" type="button" data-style-close aria-label="Закрыть оформление">×</button></div>
-      <p class="style-intro">Подберите цвета и знак. Выбор сразу появляется в приложении и сохраняется в этом браузере.</p>
       <div class="style-preview" aria-label="Предпросмотр оформления"><div class="style-brand"><img alt="" src="${logoUrl(current.logo)}">Мой кошелёк</div><div class="style-balance"><div><i></i>Доходы</div><div><i></i>Расходы</div></div></div>
-      <fieldset class="style-group"><legend>Цветовая тема</legend><div class="style-choices">${Object.entries(themes).map(([id,t])=>`<button type="button" class="style-choice" data-style-theme="${id}"><span class="style-swatches" aria-hidden="true">${t.chips.map(color=>`<i style="--chip:${color}"></i>`).join('')}</span>${t.title}</button>`).join('')}</div></fieldset>
+      <fieldset class="style-group"><legend>Тема «Чернила»</legend><div class="style-choices style-themes">${Object.entries(themes).map(([id,t])=>`<button type="button" class="style-choice" data-style-theme="${id}"><span class="style-swatches" aria-hidden="true">${t.chips.map(color=>`<i style="--chip:${color}"></i>`).join('')}</span>${t.title}</button>`).join('')}</div></fieldset>
       <fieldset class="style-group"><legend>Логотип</legend><div class="style-choices">${Object.entries(logos).map(([id,l])=>`<button type="button" class="style-choice" data-style-logo="${id}"><img alt="" src="${logoUrl(id)}">${l.title}</button>`).join('')}</div></fieldset>
       <div class="style-footer"><button type="button" class="btn quiet" data-style-reset>Вернуть исходное</button><button type="button" class="btn primary" data-style-close>Готово</button></div>`;
     dialog.showModal();
@@ -60,6 +63,10 @@
   }
   openButton.setAttribute('aria-label','Оформление');
   openButton.addEventListener('click',open);
+  document.getElementById('app').addEventListener('click',event=>{
+    if(event.target.closest('[data-theme-toggle]'))update({...current,theme:current.theme==='dark'?'light':'dark'});
+  });
+  new MutationObserver(syncToggle).observe(document.getElementById('app'),{childList:true});
   dialog.addEventListener('click',event=>{
     const button=event.target.closest('button');
     if(!button)return;
