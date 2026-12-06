@@ -83,3 +83,16 @@ dialog::backdrop{background:var(--backdrop)}
 .drop{border-color:var(--muted)}
 .card-btn:hover{border-color:var(--focus)}
 .stat.hero{border-color:var(--line)}
+.daily-chart{--plot-height:212px}
+.daily-chart .scale{height:calc(var(--plot-height) + 12px);bottom:auto}
+.chart-scroll{overflow-x:auto;overscroll-behavior-inline:contain}
+.chart-days{display:flex;width:max-content;min-width:100%}
+.chart-day{display:grid;grid-template-rows:var(--plot-height) 2rem;min-width:3.5rem;padding:0;border:none;background:none;color:var(--muted)}
+.chart-day .barcol{border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--chart-grid) calc(25% - 1px),var(--chart-grid) 25%)}
+.chart-day:hover,.chart-day:focus-visible{background:var(--soft);color:var(--ink)}
+.chart-day:focus-visible{outline-offset:-3px}
+.chart-day-label{align-self:center;font-size:.8rem;white-space:nowrap}
+.chart-day-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.chart-day-totals dt{color:var(--muted)}
+.chart-day-totals dd{margin:.25rem 0 0;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:630px){.daily-chart{--plot-height:159px}}
