@@ -87,7 +87,7 @@ dialog::backdrop{background:var(--backdrop)}
 .daily-chart .scale{height:calc(var(--plot-height) + 12px);bottom:auto}
 .chart-scroll{overflow-x:auto;overscroll-behavior-inline:contain}
 .chart-days{display:flex;width:max-content;min-width:100%}
-.chart-day{display:grid;grid-template-rows:var(--plot-height) 2rem;min-width:3.5rem;padding:0;border:none;background:none;color:var(--muted)}
+.chart-day{display:grid;grid-template-rows:var(--plot-height) 2rem;width:3.5rem;min-width:3.5rem;flex:0 0 3.5rem;padding:0;border:none;background:none;color:var(--muted)}
 .chart-day .barcol{border-bottom:1px solid var(--line);background:repeating-linear-gradient(to top,transparent 0,transparent calc(25% - 1px),var(--chart-grid) calc(25% - 1px),var(--chart-grid) 25%)}
 .chart-day:hover,.chart-day:focus-visible{background:var(--soft);color:var(--ink)}
 .chart-day:focus-visible{outline-offset:-3px}
@@ -96,3 +96,31 @@ dialog::backdrop{background:var(--backdrop)}
 .chart-day-totals dt{color:var(--muted)}
 .chart-day-totals dd{margin:.25rem 0 0;font-weight:700;overflow-wrap:anywhere}
 @media(max-width:630px){.daily-chart{--plot-height:159px}}
+
+.loan-metrics{display:grid;gap:.65rem}
+.loan-metrics div{display:flex;justify-content:space-between;gap:.75rem}
+.loan-metrics dt{color:var(--muted)}
+.loan-metrics dd{margin:0;text-align:right;font-weight:650}
+.loan-table{border-collapse:collapse;width:100%;font-size:.875rem}
+.loan-table td,.loan-table th{padding:.65rem;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+
+.heading-line{display:flex;align-items:center;gap:.75rem}
+
+.notice-toggle{position:relative;width:44px;min-height:44px;padding:0}
+.notice-count{position:absolute;top:-5px;right:-5px;min-width:18px;padding:1px 4px;border-radius:99px;background:var(--primary);color:white;font-size:.7rem;text-align:center}
+.category-card[hidden]{display:none}
+.category-card-open{display:grid;justify-items:start;gap:.45rem;text-align:left;padding:0;border:0;background:none}
+.category-mark{display:grid;place-items:center;width:2rem;height:2rem;border-radius:.45rem;background:var(--soft);color:var(--focus)}
+.category-color-green{color:var(--green);background:var(--gain-surface)}
+.category-color-red{color:var(--negative);background:var(--loss-surface)}
+.category-color-gold{color:var(--due-ink);background:var(--due-surface)}
+.category-color-purple{color:#8347ad}
+[data-theme=dark] .category-color-purple{color:#d79cf3}
+
+.loan-balance-plot{display:flex;height:8rem;gap:3px;align-items:stretch;border-bottom:1px solid var(--line)}
+.loan-balance-plot div{flex:1;display:flex;align-items:end}
+.loan-balance-plot span{display:block;width:100%;border-radius:3px 3px 0 0;background:var(--focus)}
+.loan-payment-plot{margin:.5rem 0 0;display:flex;justify-content:flex-end;height:.65rem;border-radius:99px;overflow:hidden;background:var(--income-fill)}
+.loan-payment-plot span{background:var(--expense-fill)}
+
+.directory-row[hidden]{display:none}
